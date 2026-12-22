@@ -1,0 +1,39 @@
+site_name: BarabaraWatch-KE
+site_description: Open-source AI road safety monitoring, 30-60s video/GPS evidence capture, and Kenya Traffic Act (Cap. 403) violation analysis.
+site_url: https://zenomatu.github.io/BarabaraWatch-KE/
+repo_url: https://github.com/zenomatu/BarabaraWatch-KE
+repo_name: zenomatu/BarabaraWatch-KE
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: green
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: green
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Kenya Laws & Offences: kenya-laws.md
+  - AI Models & Citations: models.md
+  - Budget GPS & Android Guide: gps-and-hardware-guide.md
+  - Publishing & Growth Roadmap: roadmap-and-platforms.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences

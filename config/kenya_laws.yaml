@@ -1,0 +1,177 @@
+# Kenya Road Offences & Legal Mapping Catalog
+# Grounded in the Kenya Traffic Act (Cap. 403), the Traffic (Minor Offences) Rules, 2016 (LN 161),
+# and National Transport and Safety Authority (NTSA) Regulations.
+# Disclaimer: Informational reference metadata for civic documentation, not formal legal advice.
+
+jurisdiction: "Republic of Kenya"
+primary_statute: "Traffic Act (Cap. 403), Laws of Kenya"
+timezone: "Africa/Nairobi"
+
+offences:
+  - code: "WRONG_LANE_ONCOMING"
+    name: "Wrong-Lane / Oncoming Traffic Driving"
+    kenya_context: "Vehicle travelling opposite to legal lane flow to bypass congestion or take illegal shortcuts."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 52 (Disobeying signs/markings), Section 47 (Reckless Driving), Section 49 (Careless Driving)"
+    typical_penalty: "KES 3,000-10,000 instant/minor fine; court prosecution or suspension under Sec. 47"
+    base_severity: 0.85
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 1 (MVP)"
+    ai_method: "Multi-object tracking heading vector vs. lane flow vector + sustained frame count"
+
+  - code: "WRONG_LANE_TIME_RESTRICTED"
+    name: "Driving in a Time-Restricted Lane (Wrong Lane at Wrong Time)"
+    kenya_context: "Vehicle using a peak-hour reversible lane, emergency/BRT corridor, or time-restricted lane outside permitted hours."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 52 (Signals and signs to be obeyed) & Section 49 (Careless Driving)"
+    typical_penalty: "KES 3,000-10,000 minor fine / court penalty"
+    base_severity: 0.72
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 1 (MVP)"
+    ai_method: "Lane ROI polygon occupancy evaluated against Africa/Nairobi (EAT) active schedule windows"
+
+  - code: "PAVEMENT_OVERLAP"
+    name: "Overlapping / Driving on Pavement, Footpath, or Road Shoulder"
+    kenya_context: "Matatus, boda bodas, or private cars mounting pedestrian footpaths or road shoulders to beat Nairobi/urban traffic jams."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 45A(1) & (2) (Driving on pavement or pedestrian walkway)"
+    typical_penalty: "KES 5,000 minor fine (statutory court max up to KES 30,000 or imprisonment)"
+    base_severity: 0.90
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 1 (MVP)"
+    ai_method: "Footpath/shoulder ROI polygon intrusion with minimum dwell duration"
+
+  - code: "SOLID_LINE_CROSSING"
+    name: "Crossing Continuous Solid Yellow/White Line"
+    kenya_context: "Illegal overtaking across solid centerlines on blind hills, bends, or highways (e.g., Nairobi-Nakuru, Mombasa Rd)."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 52 (Road markings) & Section 47 / 49 (Reckless / Careless Driving)"
+    typical_penalty: "KES 3,000-10,000+ / court charge if endangering oncoming traffic"
+    base_severity: 0.80
+    evidence_pre_seconds: 45
+    evidence_post_seconds: 5
+    phase: "Phase 1-2"
+    ai_method: "Virtual solid-line divider crossing detection between consecutive track centroids"
+
+  - code: "RED_LIGHT_VIOLATION"
+    name: "Jumping Red Traffic Lights / Blocking Yellow Box"
+    kenya_context: "Failing to stop at red traffic signals or obstructing intersections during peak hours."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 52 (Signals and signs to be obeyed) & Section 53 (Obstruction)"
+    typical_penalty: "KES 3,000-10,000 minor fine + demerit points"
+    base_severity: 0.88
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 2"
+    ai_method: "Traffic-light state classifier + stop-line crossing check"
+
+  - code: "BODA_EXCESS_PILLION"
+    name: "Motorcycle (Boda Boda) Excess Pillion ('Mishikaki')"
+    kenya_context: "Carrying more than one passenger in addition to the rider on a two-wheeled motorcycle."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 60 (Restriction on pillion riding)"
+    typical_penalty: "KES 1,000 minor fine"
+    base_severity: 0.65
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 2"
+    ai_method: "Motorcycle box overlap counting >2 detected persons"
+
+  - code: "BODA_NO_SAFETY_GEAR"
+    name: "Motorcycle Missing Helmet or Reflector Jacket"
+    kenya_context: "Boda boda rider or passenger operating without a fastened helmet or reflective jacket."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 103B (Helmets and reflector jackets) & NTSA Motorcycle Regulations"
+    typical_penalty: "Statutory fine / vehicle impoundment"
+    base_severity: 0.60
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 2"
+    ai_method: "Head/torso secondary classifier on tracked motorcycles"
+
+  - code: "PSV_UNDESIGNATED_STAGE"
+    name: "PSV Picking/Dropping Passengers at Undesignated Stage & Obstruction"
+    kenya_context: "Matatus or buses stopping mid-lane or at unauthorized locations, causing severe traffic obstruction."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 53 (Obstruction) & PSV Licensing / Traffic Rules"
+    typical_penalty: "KES 3,000 (driver undesignated stop) / up to KES 10,000 (obstruction)"
+    base_severity: 0.70
+    evidence_pre_seconds: 60
+    evidence_post_seconds: 5
+    phase: "Phase 2"
+    ai_method: "Bus/van stationary dwell outside geofenced bus stages + nearby boarding pedestrians"
+
+  - code: "ZEBRA_CROSSING_FAIL_YIELD"
+    name: "Failure to Yield at Zebra Crossing"
+    kenya_context: "Encroaching on a marked pedestrian crossing or overtaking a vehicle stopped for pedestrians."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 49 (Careless Driving) & Traffic Signs Rules (Pedestrian Crossings)"
+    typical_penalty: "Careless driving fine / mandatory court appearance"
+    base_severity: 0.92
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 2"
+    ai_method: "Co-presence of crossing pedestrian + non-decelerating vehicle entering crosswalk ROI"
+
+  - code: "MISSING_OBSCURED_PLATES"
+    name: "Missing, Defaced, or Obscured Identification Plates"
+    kenya_context: "Vehicles operating without properly affixed, legible front/rear Kenyan registration plates."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Sections 12(1) & 14 (Traffic Rules r. 7)"
+    typical_penalty: "KES 10,000 minor fine"
+    base_severity: 0.78
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 2"
+    ai_method: "Plate detector null/occluded check on clear rear/front vehicle crop"
+
+  - code: "EXCESSIVE_SPEED"
+    name: "Exceeding Statutory Speed Limit"
+    kenya_context: "Speeding beyond 50 km/h urban limits, school zones, or highway limits (80 km/h PSV / 100-110 km/h private)."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Sections 42 & 43; Traffic (Minor Offences) Rules Schedule"
+    typical_penalty: "6-10 km/h: KES 500; 11-15: KES 3,000; 16-20: KES 10,000; >20: Court"
+    base_severity: 0.85
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 3"
+    ai_method: "Perspective homography speed estimation or calibrated GPS/optical flow"
+
+  - code: "DEFECTIVE_OR_SMOKE_EMISSIONS"
+    name: "Defective Lights / Unroadworthy Vehicle / Excessive Black Smoke"
+    kenya_context: "Night driving without headlights/taillights or heavy diesel exhaust plumes obscuring visibility."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 55 (Condition of vehicles), Sections 56 & 58, EMCA Air Quality Regulations"
+    typical_penalty: "KES 10,000-50,000 / defect rectification notice"
+    base_severity: 0.68
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 3"
+    ai_method: "Night headlamp luminance check & exhaust smoke classifier / RAM++ scene tags"
+
+  - code: "PSV_OVERLOADING_HANGING"
+    name: "PSV Overloading / Hanging Passengers ('Dandia') & Unsafe Cargo"
+    kenya_context: "Passengers or touts hanging from open matatu doors or dangerously stacked commercial loads."
+    statute: "Traffic Act (Cap. 403)"
+    sections: "Section 100 (PSV passenger capacity) & Section 56 (Limitation of loads)"
+    typical_penalty: "Up to KES 50,000+ / PSV license suspension"
+    base_severity: 0.88
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 3"
+    ai_method: "Person-at-vehicle-door-edge proximity detection on moving PSVs"
+
+  - code: "ROAD_INFRASTRUCTURE_HAZARD"
+    name: "Road Infrastructure Hazard (Potholes, Broken Signals, Missing Manhole)"
+    kenya_context: "Non-driver road hazards reportable to KeNHA, KURA, KeRRA, or County Governments to improve road safety holistically."
+    statute: "Kenya Roads Act (Authority Duty of Care)"
+    sections: "KeNHA / KURA / KeRRA Road Maintenance Mandate"
+    typical_penalty: "Civic maintenance escalation (non-punitive)"
+    base_severity: 0.55
+    evidence_pre_seconds: 30
+    evidence_post_seconds: 5
+    phase: "Phase 2-3"
+    ai_method: "Hazard detector / RAM++ tagging + GPS geotagging"

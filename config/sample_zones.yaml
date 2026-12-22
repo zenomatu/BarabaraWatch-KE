@@ -1,0 +1,66 @@
+# Example Camera & Lane Zone Configuration (Normalized coordinates 0.0 - 1.0)
+# Using normalized coordinates allows the same zone template to scale across 720p, 1080p, or 4K YouTube/dashcam clips.
+# Customize these polygons to match your specific YouTube road clip or camera angle!
+
+camera_id: "nbo-mombasa-rd-demo"
+location:
+  road_name: "Mombasa Road near Nyayo Stadium, Nairobi"
+  county: "Nairobi"
+  latitude: -1.3046
+  longitude: 36.8245
+
+rules:
+  min_consecutive_frames: 6
+  direction_cosine_threshold: -0.45   # Trigger wrong-way when dot(track_dir, legal_dir) < -0.45
+  min_speed_px_per_frame: 1.5         # Ignore stationary/parked jitter
+  track_cooldown_seconds: 45.0        # Avoid duplicate alerts for the same track ID
+  pre_event_seconds: 30               # Configurable between 30 and 60 seconds
+  post_event_seconds: 5
+
+zones:
+  - id: "left_bound_lane"
+    name: "Primary Inbound Lane (Keep Left - Kenya)"
+    zone_type: "directional_lane"
+    offence_code: "WRONG_LANE_ONCOMING"
+    # Expected traffic flow vector in image space (dx, dy): moving downward-left toward camera
+    allowed_direction: [0.0, 1.0]
+    polygon:
+      - [0.18, 0.35]
+      - [0.50, 0.35]
+      - [0.50, 0.98]
+      - [0.08, 0.98]
+
+  - id: "peak_hour_restricted_lane"
+    name: "Peak-Hour Restricted / Reversible Lane"
+    zone_type: "time_restricted_lane"
+    offence_code: "WRONG_LANE_TIME_RESTRICTED"
+    allowed_direction: [0.0, -1.0]
+    # Active in Africa/Nairobi (EAT) during morning & evening rush hours
+    restricted_time_windows:
+      - start: "06:30"
+        end: "09:30"
+      - start: "16:30"
+        end: "19:30"
+    polygon:
+      - [0.50, 0.35]
+      - [0.80, 0.35]
+      - [0.90, 0.98]
+      - [0.50, 0.98]
+
+  - id: "pedestrian_footpath_left"
+    name: "Left Pedestrian Walkway / Shoulder (No Overlapping)"
+    zone_type: "pavement_forbidden"
+    offence_code: "PAVEMENT_OVERLAP"
+    min_dwell_seconds: 1.0
+    polygon:
+      - [0.00, 0.40]
+      - [0.16, 0.40]
+      - [0.07, 0.98]
+      - [0.00, 0.98]
+
+solid_lines:
+  - id: "center_continuous_yellow"
+    name: "Continuous Yellow Centerline"
+    offence_code: "SOLID_LINE_CROSSING"
+    p1: [0.50, 0.35]
+    p2: [0.50, 0.98]

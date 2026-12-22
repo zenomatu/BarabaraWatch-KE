@@ -1,0 +1,139 @@
+# Single Source of Truth for ALL Models, Tools & Architectural Inspirations
+# Run `python scripts/generate_docs.py` after updating this file to automatically
+# regenerate README.md, CITATIONS.md, CITATIONS.bib, CITATION.cff,
+# THIRD_PARTY_NOTICES.md, and docs/models.md.
+
+project:
+  name: "BarabaraWatch-KE"
+  version: "0.1.0"
+  author_given: "Matu"
+  author_family: "Ng'ang'a"
+  github_user: "zenomatu"
+  repo_url: "https://github.com/zenomatu/BarabaraWatch-KE"
+  license: "Apache-2.0"
+  description: "Open-source AI road safety monitoring, rolling 30-60s video/GPS evidence recording, and Kenya Traffic Act (Cap. 403) violation analysis."
+
+models:
+  - id: "netron"
+    name: "Netron"
+    category: "Model Visualization & Learning"
+    role: "Interactive neural network architecture visualizer used to inspect exported ONNX/PyTorch road-safety models."
+    author: "Lutz Roeder"
+    github_user: "lutzroeder"
+    repo_url: "https://github.com/lutzroeder/netron"
+    license: "MIT"
+    doi: "10.5281/zenodo.6842904"
+    status: "Integrated (CLI helper: barabara inspect)"
+    how_used: "Used locally to inspect exported ONNX vehicle detection and OCR model graphs for learning, debugging input/output tensors, and verifying lightweight edge deployment."
+    citation_text: "Roeder, L. (2017). Netron, Visualizer for neural network, deep learning, and machine learning models [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.6842904"
+    citation_bibtex: |
+      @software{roeder_netron,
+        author       = {Roeder, Lutz},
+        title        = {Netron: Visualizer for neural network, deep learning and machine learning models},
+        publisher    = {Zenodo},
+        doi          = {10.5281/zenodo.6842904},
+        url          = {https://github.com/lutzroeder/netron}
+      }
+
+  - id: "recognize-anything"
+    name: "Recognize Anything (RAM / RAM++)"
+    category: "Open-Set Scene Tagging"
+    role: "Foundation open-vocabulary image tagging model for enriching violation keyframes with road context tags."
+    author: "Xinyu Huang, Yi-Jie Huang, Youcai Zhang, Weiwei Tian, Rui Feng, Yuejie Zhang, Yanchun Xie, Yaqian Li, and Lei Zhang"
+    github_user: "xinyu1205"
+    repo_url: "https://github.com/xinyu1205/recognize-anything"
+    license: "Apache-2.0"
+    doi: "10.48550/arXiv.2310.15200"
+    status: "Integrated (Optional Plugin Adapter: barabarawatch.models.ram_tagger)"
+    how_used: "Optional keyframe tagger that enriches flagged violation clips with semantic scene attributes (e.g., bus, motorcycle, pedestrian, pavement, smoke, helmet, night) to support plain-English search and future offence discovery."
+    citation_text: "Huang, X., Huang, Y.-J., Zhang, Y., Tian, W., Feng, R., Zhang, Y., Xie, Y., Li, Y., & Zhang, L. (2023). Open-Set Image Tagging with Multi-Grained Text Supervision. arXiv:2310.15200."
+    citation_bibtex: |
+      @article{huang2023open,
+        title   = {Open-Set Image Tagging with Multi-Grained Text Supervision},
+        author  = {Huang, Xinyu and Huang, Yi-Jie and Zhang, Youcai and Tian, Weiwei and Feng, Rui and Zhang, Yuejie and Xie, Yanchun and Li, Yaqian and Zhang, Lei},
+        journal = {arXiv preprint arXiv:2310.15200},
+        year    = {2023},
+        url     = {https://github.com/xinyu1205/recognize-anything}
+      }
+
+  - id: "interpretml"
+    name: "InterpretML"
+    category: "Explainable Risk Scoring"
+    role: "Glass-box Explainable Boosting Machine (EBM) and interpretability framework for transparent violation severity & hotspot risk scoring."
+    author: "Harsha Nori, Samuel Jenkins, Paul Koch, and Rich Caruana (Microsoft InterpretML)"
+    github_user: "interpretml"
+    repo_url: "https://github.com/interpretml/interpret"
+    license: "MIT"
+    doi: "10.48550/arXiv.1909.09223"
+    status: "Integrated (Glass-Box Risk Scorer + EBM Trainer: barabarawatch.scoring.explainer)"
+    how_used: "Provides transparent, per-feature additive explanations showing exactly why a traffic violation or road segment received a HIGH/CRITICAL risk score, with a pluggable ExplainableBoostingClassifier trainer once labeled Kenyan incident logs grow."
+    citation_text: "Nori, H., Jenkins, S., Koch, P., & Caruana, R. (2019). InterpretML: A Unified Framework for Machine Learning Interpretability. arXiv:1909.09223."
+    citation_bibtex: |
+      @article{nori2019interpretml,
+        title   = {InterpretML: A Unified Framework for Machine Learning Interpretability},
+        author  = {Nori, Harsha and Jenkins, Samuel and Koch, Paul and Caruana, Rich},
+        journal = {arXiv preprint arXiv:1909.09223},
+        year    = {2019},
+        url     = {https://github.com/interpretml/interpret}
+      }
+
+  - id: "keystone"
+    name: "Keystone"
+    category: "Local Video AI & Event Search Architecture"
+    role: "Open-source local camera AI architecture inspiring BarabaraWatch-KE's ONNX local inference, plain-English event search, and modular LPR roadmap."
+    author: "Colin Armstrong"
+    github_user: "seeARMS"
+    repo_url: "https://github.com/seeARMS/keystone"
+    license: "Apache-2.0"
+    doi: ""
+    status: "Architectural Reference & Search Pattern Integrated (barabarawatch.storage.search)"
+    how_used: "Inspires our local-first privacy architecture, SHA-256 verified ONNX model pattern, SQLite plain-English event search over scene descriptions and tags, and planned Phase 2 Apache-2.0/MIT LPR pipeline (YOLOX + fast-plate-ocr)."
+    citation_text: "Armstrong, C. (2025). Keystone: Open-source virtual AI Key and AI Port with local models [Computer software]. GitHub. https://github.com/seeARMS/keystone"
+    citation_bibtex: |
+      @software{armstrong_keystone,
+        author    = {Armstrong, Colin},
+        title     = {Keystone: Local AI Video Search, Event Descriptions, and Camera Detections},
+        publisher = {GitHub},
+        url       = {https://github.com/seeARMS/keystone}
+      }
+
+  - id: "ultralytics-yolo"
+    name: "Ultralytics YOLO (YOLOv8 / YOLO11)"
+    category: "Real-Time Object Detection (Recommended Starter Backbone)"
+    role: "Real-time multi-class bounding-box detector for cars, buses/matatus, trucks, motorcycles/boda bodas, and pedestrians."
+    author: "Glenn Jocher, Jing Qiu, and Ayush Chaurasia (Ultralytics)"
+    github_user: "ultralytics"
+    repo_url: "https://github.com/ultralytics/ultralytics"
+    license: "AGPL-3.0"
+    doi: "10.5281/zenodo.3908559"
+    status: "Integrated (Optional Plugin Detector: barabarawatch.models.yolo_detector)"
+    how_used: "Recommended Phase 1 bounding-box detector to localize vehicles frame-by-frame for wrong-lane trajectory analysis, and supports one-command ONNX export for visual inspection in Netron. Note: AGPL-3.0 applies when using Ultralytics weights/runtime."
+    citation_text: "Jocher, G., Qiu, J., & Chaurasia, A. (2023). Ultralytics YOLO [Computer software]. https://github.com/ultralytics/ultralytics"
+    citation_bibtex: |
+      @software{jocher_ultralytics_yolo,
+        author    = {Jocher, Glenn and Qiu, Jing and Chaurasia, Ayush},
+        title     = {Ultralytics YOLO},
+        publisher = {GitHub},
+        url       = {https://github.com/ultralytics/ultralytics}
+      }
+
+  - id: "bytetrack"
+    name: "ByteTrack"
+    category: "Multi-Object Tracking (Recommended Starter Tracker)"
+    role: "High-accuracy multi-object tracking algorithm associating bounding boxes across frames to compute vehicle motion vectors."
+    author: "Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping Luo, Wenyu Liu, and Xinggang Wang"
+    github_user: "ifzhang"
+    repo_url: "https://github.com/ifzhang/ByteTrack"
+    license: "MIT"
+    doi: "10.1007/978-3-031-20047-2_1"
+    status: "Integrated (IoU/ByteTrack-style tracking via Ultralytics or built-in lightweight IoU tracker)"
+    how_used: "Maintains persistent vehicle Track IDs across consecutive video frames so the wrong-lane rule engine can compute smoothed heading vectors and prevent duplicate alerts for the same vehicle."
+    citation_text: "Zhang, Y., Sun, P., Jiang, Y., Yu, D., Weng, F., Yuan, Z., Luo, P., Liu, W., & Wang, X. (2022). ByteTrack: Multi-Object Tracking by Associating Every Detection Box. ECCV 2022."
+    citation_bibtex: |
+      @inproceedings{zhang2022bytetrack,
+        title     = {ByteTrack: Multi-Object Tracking by Associating Every Detection Box},
+        author    = {Zhang, Yifu and Sun, Peize and Jiang, Yi and Yu, Dongdong and Weng, Fucheng and Yuan, Zehuan and Luo, Ping and Liu, Wenyu and Wang, Xinggang},
+        booktitle = {European Conference on Computer Vision (ECCV)},
+        year      = {2022},
+        url       = {https://github.com/ifzhang/ByteTrack}
+      }

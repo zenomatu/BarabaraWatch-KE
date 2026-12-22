@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use BarabaraWatch-KE or its Kenya Traffic Act (Cap. 403) dataset/pipeline, please cite this repository and the upstream model authors listed in references."
+title: "BarabaraWatch-KE"
+version: "0.1.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/zenomatu/BarabaraWatch-KE"
+authors:
+  - family-names: "Ng'ang'a"
+    given-names: "Matu"
+    alias: "zenomatu"
+references:
+  - type: software
+    title: "Netron"
+    repository-code: "https://github.com/lutzroeder/netron"
+    license: "MIT"
+    authors:
+      - name: "Lutz Roeder"
+    doi: "10.5281/zenodo.6842904"
+  - type: software
+    title: "Recognize Anything (RAM / RAM++)"
+    repository-code: "https://github.com/xinyu1205/recognize-anything"
+    license: "Apache-2.0"
+    authors:
+      - name: "Xinyu Huang, Yi-Jie Huang, Youcai Zhang, Weiwei Tian, Rui Feng, Yuejie Zhang, Yanchun Xie, Yaqian Li, and Lei Zhang"
+    doi: "10.48550/arXiv.2310.15200"
+  - type: software
+    title: "InterpretML"
+    repository-code: "https://github.com/interpretml/interpret"
+    license: "MIT"
+    authors:
+      - name: "Harsha Nori, Samuel Jenkins, Paul Koch, and Rich Caruana (Microsoft InterpretML)"
+    doi: "10.48550/arXiv.1909.09223"
+  - type: software
+    title: "Keystone"
+    repository-code: "https://github.com/seeARMS/keystone"
+    license: "Apache-2.0"
+    authors:
+      - name: "Colin Armstrong"
+  - type: software
+    title: "Ultralytics YOLO (YOLOv8 / YOLO11)"
+    repository-code: "https://github.com/ultralytics/ultralytics"
+    license: "AGPL-3.0"
+    authors:
+      - name: "Glenn Jocher, Jing Qiu, and Ayush Chaurasia (Ultralytics)"
+    doi: "10.5281/zenodo.3908559"
+  - type: software
+    title: "ByteTrack"
+    repository-code: "https://github.com/ifzhang/ByteTrack"
+    license: "MIT"
+    authors:
+      - name: "Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping Luo, Wenyu Liu, and Xinggang Wang"
+    doi: "10.1007/978-3-031-20047-2_1"

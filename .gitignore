@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Model weights & binaries (keep repo lightweight; download via scripts)
+models/weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.bin
+
+# Video evidence, raw YouTube downloads, and local databases (PRIVACY: never commit raw footage)
+data/raw_videos/
+data/clips/
+data/evidence/
+data/exports/
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# Docs build output
+site/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
